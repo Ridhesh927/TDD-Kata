@@ -120,6 +120,26 @@ Prefer small, isolated and reversible changes.
 
 Do not overwrite existing work or introduce broad refactors without approval.
 
+### API Route Testing Standards
+
+- Use **Jest** as the test runner and assertion framework.
+- Use **Supertest** to test Express HTTP routes without starting a real network server.
+- Keep the Express application importable independently from the server listener (`app.ts` must not call `listen()`).
+- Write integration tests for:
+  - HTTP methods and endpoint behavior.
+  - Request validation and malformed input.
+  - HTTP status codes and response structures.
+  - Authentication and authorization.
+  - Error handling and edge cases.
+  - Database interactions and transaction behavior.
+- Use a dedicated PostgreSQL test database for database integration tests. Never run destructive test operations against development or production databases.
+- Reset test data between tests using controlled fixtures or transactions where appropriate.
+- Mock external services only when necessary; do not mock the database in tests intended to verify persistence or transaction behavior.
+- Run tests using documented npm scripts.
+- Never claim tests passed unless Jest was actually executed and its output inspected.
+
+**Testing stack:** Jest + Supertest for backend route and integration testing.
+
 ## Evidence-Based TDD
 
 For every meaningful behavior:
