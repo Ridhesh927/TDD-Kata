@@ -40,6 +40,174 @@ Build the Event Ticket Booking System exactly against the supplied Incubyte asse
 - Return consistent HTTP status codes and error shapes. Do not leak secrets or stack traces to clients.
 - Add pagination only if it does not delay mandatory requirements.
 
+## Assessment Source and Requirements Traceability
+
+The original Incubyte assessment PDF is the authoritative acceptance source.
+
+However, the PDF is intentionally excluded from this public GitHub repository due to company confidentiality and policy considerations.
+
+Rules:
+
+- Never expect the assessment PDF to exist in the repository.
+- Never create a placeholder or reproduce the original assessment document.
+- Use only requirements explicitly supplied or verified by the developer.
+- Maintain `docs/REQUIREMENTS_CHECKLIST.md` as the working requirements reference.
+- Distinguish confirmed requirements, technical recommendations, assumptions, and unresolved questions.
+- Never claim independent verification against the original PDF unless the relevant source was actually available and inspected.
+- Ask the developer to clarify consequential ambiguities before implementation.
+
+## Mandatory Agent Initialization
+
+At the beginning of every new development task or agent conversation:
+
+1. Inspect the root `AGENTS.md`.
+2. Identify applicable files inside `.agents/rules/`.
+3. Identify the relevant workflow or skill.
+4. Inspect the current Git branch and working tree.
+5. Read `prompts/handoffs/current-project-state.md` if it exists.
+6. Inspect relevant existing source files before proposing modifications.
+
+Do not assume previous conversation context is available.
+
+Do not claim an instruction was loaded or followed unless it was actually inspected.
+
+If instructions conflict, explain the conflict and wait for developer clarification.
+
+## Git Operations and Approval Policy
+
+The developer exclusively controls repository history and publishing decisions.
+
+The agent may inspect Git state and recommend Git commands.
+
+The following operations require explicit developer approval for each operation:
+
+- Staging files using `git add`.
+- Creating commits using `git commit`.
+- Pushing changes using `git push`.
+- Creating or deleting branches.
+- Rewriting Git history.
+- Resetting or cleaning the working tree.
+
+Never interpret approval to implement a feature as approval to commit or push.
+
+Never automatically execute `git add .`.
+
+Before requesting commit approval, report:
+
+1. Changed files.
+2. Summary of modifications.
+3. Tests actually executed.
+4. Actual test results.
+5. Outstanding issues.
+6. Proposed commit message.
+7. Required AI co-author attribution.
+
+Before pushing, independently request approval for the target branch and remote.
+
+Never invent the AI co-author identity or email.
+
+## Change Management
+
+Before substantial modifications:
+
+1. Explain the intended changes.
+2. List expected files.
+3. Explain implementation risks.
+4. Identify the testing strategy.
+5. Wait for approval.
+
+Prefer small, isolated and reversible changes.
+
+Do not overwrite existing work or introduce broad refactors without approval.
+
+## Evidence-Based TDD
+
+For every meaningful behavior:
+
+- Record the acceptance criteria.
+- Identify positive, negative and boundary cases.
+- Write a meaningful failing test before implementation.
+- Run the test and record RED evidence.
+- Implement the smallest working solution.
+- Run the test and record GREEN evidence.
+- Refactor without changing expected behavior.
+- Run relevant regression tests.
+
+Never manufacture RED/GREEN evidence.
+
+If the test was written after implementation, do not describe that work as a genuine TDD cycle.
+
+Preserve relevant test output and explain any deviations from the workflow.
+
+## AI Session Preservation and Project Continuity
+
+Maintain these directories:
+
+prompts/
+- README.md
+- sessions/
+- handoffs/
+  - current-project-state.md
+  - architecture-decisions.md
+
+Rules:
+
+- Preserve complete AI session exports.
+- Do not fabricate or reconstruct missing conversation history.
+- Preserve original exports unchanged.
+- If publication requires redaction, create a separate sanitized copy and record what was redacted.
+- Never publish credentials, confidential company information or sensitive personal data.
+- Update the current project handoff at the end of meaningful development sessions.
+- Update the development log with actual work performed.
+- Do not claim an export exists until the actual file has been saved.
+
+## Approved Technical Architecture
+
+Unless explicitly changed by the developer:
+
+Backend:
+- Node.js
+- TypeScript with strict compiler settings
+- Express.js
+- PostgreSQL
+- Prisma ORM
+- Zod
+
+Frontend:
+- React
+- TypeScript
+- Vite
+- Tailwind CSS
+
+Testing:
+- Vitest
+- Supertest
+- PostgreSQL integration tests
+- k6
+- Playwright for critical E2E workflows where time permits
+
+Use npm workspaces.
+
+Do not introduce unnecessary infrastructure, dependencies or architectural abstractions.
+
+## End-of-Task Reporting
+
+At the end of every task, report:
+
+1. Objective and acceptance criteria.
+2. Files created or modified.
+3. Important technical decisions.
+4. Commands executed.
+5. Actual test results.
+6. Known issues and remaining risks.
+7. Current Git status.
+8. AI assistance used.
+9. Proposed next step.
+
+Do not automatically proceed to another feature.
+
+Do not commit or push without explicit approval.
+
 ## Testing standards
 - Unit tests: pure business rules and validation.
 - API integration tests: Express routes, middleware, database behavior, authorization, and error responses.
